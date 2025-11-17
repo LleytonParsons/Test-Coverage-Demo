@@ -14,5 +14,22 @@ public class AtmTests
         Assert.True(result);
         Assert.Equal(75, testAtm.getBalance());
 
+        var overBal = testAtm.withdraw(200);
+        Assert.False(overBal);
+        Assert.Equal(75, testAtm.getBalance());
+    }
+
+    [Fact]
+    public void Test_Deposit_Success(){
+        var result = testAtm.deposit(0);
+        Assert.True(result);
+        Assert.Equal(75, testAtm.getBalance());
+    }
+
+    [Fact]
+    public void Test_Deposit_Failure(){
+        var negBal = testAtm.deposit(-25);
+        Assert.False(negBal);
+        Assert.Equal(25, testAtm.getBalance());
     }
 }
